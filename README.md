@@ -1,6 +1,8 @@
-# SnapGen CLI
+# SnapGen CLI + MCP Server
 
-Uma coleção de scripts Python para geração de imagens e vídeos utilizando a API do SnapGen.
+Uma coleção de scripts Python para geração de imagens e vídeos utilizando a API do SnapGen,
+além de um servidor MCP (`server.py`) que expõe essas mesmas capacidades como ferramentas
+para o Claude Desktop (ou qualquer cliente MCP).
 
 ## Requisitos
 
@@ -10,8 +12,76 @@ Uma coleção de scripts Python para geração de imagens e vídeos utilizando a
 Instale as dependências:
 
 ```bash
-pip install requests python-dotenv
+pip install -r requirements.txt
 ```
+
+---
+
+# Servidor MCP (`server.py`)
+
+`server.py` fica na mesma pasta que o pacote `snapgen/` e reaproveita diretamente as
+funções já usadas pelos scripts de linha de comando (`generate_image`, `generate_video`,
+`wait_for_completion`, `download_file`, `file_to_base64`) — ele é só a camada de interface MCP.
+
+## Ferramentas expostas
+
+| Ferramenta                   | Descrição                                                                                     |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| `criar_imagem`                 | Gera uma imagem a partir de um prompt, com ou sem imagem(ns) de referência local(is), salva o arquivo em `generated/images/` e exibe a imagem na conversa. |
+| `criar_video`                  | Gera um vídeo a partir de um prompt, com imagem(ns) de referência local(is) **ou** URL(s) de referência, salvando o arquivo em `generated/videos/`. |
+| `consultar_status`             | Consulta o status bruto de uma geração pelo UUID (debug).                                     |
+| `listar_imagens_referencia`    | Lista as imagens disponíveis numa subpasta local (padrão `refs/`).                             |
+
+Todo arquivo gerado é salvo automaticamente em disco dentro de `generated/images/` ou
+`generated/videos/`, com nome baseado em timestamp (ou no `nome_arquivo` informado).
+Para imagens, o conteúdo também é devolvido em base64 (via `mcp.server.fastmcp.Image`),
+o que permite exibir a imagem diretamente na conversa do Claude.
+
+## Configuração
+
+1. Copie `.env.example` para `.env` e preencha sua API key:
+
+   ```text
+   SNAPGEN_API_KEY=SUA_API_KEY_AQUI
+   ```
+
+2. Instale as dependências (inclui o SDK do MCP):
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Registre o servidor no `claude_desktop_config.json`:
+
+   ```json
+   {
+     "mcpServers": {
+       "snapgen": {
+         "command": "python",
+         "args": ["CAMINHO_COMPLETO_PARA/snapgen-api/server.py"]
+       }
+     }
+   }
+   ```
+
+   Se estiver usando um ambiente virtual, aponte `command` para o python
+   desse venv (ex: `C:\\...\\venv\\Scripts\\python.exe`) em vez do `python` global.
+
+4. Reinicie o Claude Desktop. As ferramentas `criar_imagem`, `criar_video`,
+   `consultar_status` e `listar_imagens_referencia` devem aparecer disponíveis.
+
+## Imagens de referência
+
+Coloque as imagens de referência (ex: fotos dos personagens) numa subpasta
+`refs/` ao lado de `server.py`. Você pode então referenciá-las por caminho
+relativo, por exemplo `"refs/hana.jpg"`, tanto em `criar_imagem` quanto em
+`criar_video`. Use `listar_imagens_referencia` para ver o que está disponível.
+
+---
+
+# Scripts de linha de comando
+
+Os scripts abaixo continuam funcionando de forma independente do servidor MCP.
 
 ---
 

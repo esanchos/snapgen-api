@@ -1,11 +1,13 @@
 import argparse
 import sys
 import time
+import requests
 
 from snapgen.get_item_history import get_history
 
 
 POLL_INTERVAL = 5  # segundos
+MAX_TIMEOUT_RETRIES = 3  # tentativas em caso de timeout na API do SnapGen
 
 
 def get_output_url(result: dict) -> str | None:
@@ -29,8 +31,27 @@ def get_output_url(result: dict) -> str | None:
 
 
 def wait_for_completion(uuid: str) -> str:
+    timeout_retries = 0
+
     while True:
-        result = get_history(uuid)
+        try:
+            result = get_history(uuid)
+        except (requests.exceptions.ReadTimeout, requests.exceptions.Timeout) as e:
+            timeout_retries += 1
+            if timeout_retries > MAX_TIMEOUT_RETRIES:
+                raise RuntimeError(
+                    f"Timeout ao consultar status (uuid={uuid}) "
+                    f"após {MAX_TIMEOUT_RETRIES} tentativas."
+                ) from e
+            print(
+                f"[aviso] Timeout na API do SnapGen, tentativa "
+                f"{timeout_retries}/{MAX_TIMEOUT_RETRIES}..."
+            )
+            time.sleep(POLL_INTERVAL)
+            continue
+
+        # sucesso na chamada: zera o contador de retries de timeout
+        timeout_retries = 0
 
         status = result.get("status")
 

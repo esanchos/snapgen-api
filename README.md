@@ -30,7 +30,7 @@ funções já usadas pelos scripts de linha de comando (`generate_image`, `gener
 | `criar_imagem`                 | Gera uma imagem a partir de um prompt, com ou sem imagem(ns) de referência local(is), salva o arquivo em `generated/images/` e exibe a imagem na conversa. |
 | `criar_video`                  | Gera um vídeo a partir de um prompt, com imagem(ns) de referência local(is) **ou** URL(s) de referência, salvando o arquivo em `generated/videos/`. |
 | `consultar_status`             | Consulta o status bruto de uma geração pelo UUID (debug).                                     |
-| `listar_imagens_referencia`    | Lista as imagens disponíveis numa subpasta local (padrão `refs/`).                             |
+| `listar_imagens_referencia`    | Lista as imagens disponíveis numa subpasta local (padrão `generated/images/`).               |
 
 Todo arquivo gerado é salvo automaticamente em disco dentro de `generated/images/` ou
 `generated/videos/`, com nome baseado em timestamp (ou no `nome_arquivo` informado).
@@ -73,8 +73,8 @@ o que permite exibir a imagem diretamente na conversa do Claude.
 ## Imagens de referência
 
 Coloque as imagens de referência (ex: fotos dos personagens) numa subpasta
-`refs/` ao lado de `server.py`. Você pode então referenciá-las por caminho
-relativo, por exemplo `"refs/hana.jpg"`, tanto em `criar_imagem` quanto em
+`generated/images/` ao lado de `server.py`. Você pode então referenciá-las por caminho
+relativo, por exemplo `"generated/images/hana.jpg"`, tanto em `criar_imagem` quanto em
 `criar_video`. Use `listar_imagens_referencia` para ver o que está disponível.
 
 ---

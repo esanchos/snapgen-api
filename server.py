@@ -18,7 +18,7 @@ Ferramentas expostas:
   - criar_imagem            -> gera uma imagem (com ou sem referência local) e a exibe
   - criar_video             -> gera um vídeo (com referência local, URL, ou nenhuma)
   - consultar_status        -> consulta o status bruto de uma geração pelo UUID
-  - listar_imagens_referencia -> lista imagens disponíveis numa subpasta (ex: refs/)
+  - listar_imagens_referencia -> lista imagens disponíveis numa subpasta (ex: generated/images)
 """
 
 import base64
@@ -83,7 +83,7 @@ def criar_imagem(
 ) -> list:
     """
     Gera uma imagem a partir de um prompt de texto, opcionalmente usando uma
-    ou mais imagens de referência locais (ex: "refs/hana.jpg") para orientar
+    ou mais imagens de referência locais (ex: "generated/images/hana.jpg") para orientar
     personagem, estilo ou composição.
 
     A imagem é sempre salva localmente em generated/images/ e é retornada
@@ -93,7 +93,7 @@ def criar_imagem(
     Args:
         prompt: Descrição da imagem a ser gerada.
         imagens_referencia: Lista de caminhos locais de imagens de referência.
-            Podem ser relativos à pasta deste server.py (ex: "refs/hana.jpg")
+            Podem ser relativos à pasta deste server.py (ex: "generated/images/hana.jpg")
             ou absolutos. Opcional.
         orientation: "landscape", "portrait" ou "square". Padrão "landscape".
         num_result: Quantidade de imagens solicitadas à API. Padrão 1.
@@ -250,7 +250,7 @@ def consultar_status(uuid: str) -> str:
 def listar_imagens_referencia(subpasta: str = "refs") -> str:
     """
     Lista as imagens de referência disponíveis em uma subpasta local
-    (por padrão "refs/", relativa a este server.py), para facilitar a
+    (por padrão "generated/images/", relativa a este server.py), para facilitar a
     escolha de qual usar como referência em criar_imagem ou criar_video.
     """
     pasta = BASE_DIR / subpasta

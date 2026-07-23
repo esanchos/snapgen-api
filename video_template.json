@@ -1,0 +1,74 @@
+{
+  "defaults": {
+    "model": "grok-3",
+    "resolution": "720p",
+    "aspect_ratio": "landscape",
+    "mode": "normal",
+    "generate_base64": false
+  },
+  "videos": [
+    {
+      "id": "14a",
+      "output": "cena_14a_video.mp4",
+      "duration": 6,
+      "references": [
+        "cena_14a_frame.jpg"
+      ],
+      "prompt": "Cinematic corporate office. Camera remains almost static with a subtle slow dolly-in. Do-hyun stands alone facing the security monitor showing Hana inside the winter garden. He does not speak. His breathing becomes slightly heavier as he realizes she may have remembered something. His eyes never leave the screen. No music, no subtitles, no narration."
+    },
+    {
+      "id": "14b",
+      "output": "cena_14b_video.mp4",
+      "duration": 10,
+      "references": [
+        "cena_14b_frame.jpg"
+      ],
+      "prompt": "Over-the-shoulder shot behind Do-hyun. The monitor displays Hana frozen inside the greenhouse after her emotional flash. Do-hyun slowly leans forward, resting one hand on the desk while staring at the image. His voice is low, almost whispering to himself while still looking at the monitor.\n\nDialogue (Brazilian Portuguese):\nDo-hyun: 'Você lembrou... não foi?'\n\nHis lips match the dialogue naturally. Hana remains visible only on the monitor and does not move noticeably. No music, no subtitles, no narration."
+    },
+    {
+      "id": "14c",
+      "output": "cena_14c_video.mp4",
+      "duration": 10,
+      "references": [
+        "cena_14c_frame.jpg"
+      ],
+      "prompt": "Close-up of Do-hyun. Camera completely still. He closes his eyes briefly, exhales slowly, then opens them again with visible internal conflict. He speaks softly, more to himself than anyone else.\n\nDialogue (Brazilian Portuguese):\nDo-hyun: 'Se eu continuar escondendo isso... vou perder ela outra vez.'\n\nHe keeps looking toward the monitor after speaking. No music, no subtitles, no narration."
+    },
+    {
+      "id": "14d",
+      "output": "cena_14d_video.mp4",
+      "duration": 6,
+      "references": [
+        "cena_14d_frame.jpg"
+      ],
+      "prompt": "Medium shot. Do-hyun grabs his phone intending to call Hana. His thumb hovers over the screen but he cannot press the call button. He lowers the phone slightly and remains silent. No dialogue. No lip movement suggesting speech. No music, no subtitles, no narration."
+    },
+    {
+      "id": "14e",
+      "output": "cena_14e_video.mp4",
+      "duration": 10,
+      "references": [
+        "cena_14e_frame.jpg"
+      ],
+      "prompt": "Wide shot of the office. The door opens naturally and Min-woo walks in. He notices Do-hyun staring at the monitor. Min-woo looks at the screen, then back at Do-hyun. Do-hyun keeps facing the monitor while Min-woo speaks.\n\nDialogue (Brazilian Portuguese):\nMin-woo: 'Ela lembrou de alguma coisa... não lembrou?'\n\nDo-hyun remains silent, only tightening his grip on the phone. No music, no subtitles, no narration."
+    },
+    {
+      "id": "14f",
+      "output": "cena_14f_video.mp4",
+      "duration": 10,
+      "references": [
+        "cena_14f_frame.jpg"
+      ],
+      "prompt": "Medium two-shot. Both characters are fully visible. Min-woo looks directly at Do-hyun while speaking. Do-hyun avoids eye contact until answering. Their gaze direction must clearly match the dialogue.\n\nDialogue (Brazilian Portuguese):\nMin-woo: 'Você ainda vai esconder a verdade?'\nDo-hyun: 'Eu achei que estava protegendo ela...'\nMin-woo: 'E agora?'\n\nThe final question lands in silence. No music, no subtitles, no narration."
+    },
+    {
+      "id": "14g",
+      "output": "cena_14g_video.mp4",
+      "duration": 10,
+      "references": [
+        "cena_14g_frame.jpg"
+      ],
+      "prompt": "Close-up of Do-hyun. Camera slowly pushes in. He finally lifts his eyes toward the monitor with determination. He speaks calmly, almost accepting what must happen next.\n\nDialogue (Brazilian Portuguese):\nDo-hyun: 'Não... agora ela precisa saber de tudo.'\n\nHe grips the phone firmly as the shot ends, setting up the next scene. No music, no subtitles, no narration."
+    }
+  ]
+}

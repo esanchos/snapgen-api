@@ -1,0 +1,19 @@
+{
+  "orientation": "landscape",
+  "retry": 2,
+  "parallel": true,
+  "max_parallel": 4,
+  "cenas": [
+    {
+      "id": "14b",
+      "output": "cena_14b_frame.jpg",
+      "prompt": "Plano over-the-shoulder atrás de Do-hyun. O monitor ocupa boa parte do enquadramento mostrando Hana imóvel no jardim de inverno enquanto ele observa atentamente. Sua postura ficou rígida e sua mão repousa tensa sobre a mesa. A luz azulada do monitor contrasta com a iluminação quente do escritório.",
+      "referencias": [
+        "ref_dohyun_presente_16x9.jpg",
+        "ref_hana_presente_16x9.jpg",
+        "ref_local_escritorio.jpg",
+        "ref_local_jardim_inverno.jpg"
+      ]
+    }
+  ]
+}
